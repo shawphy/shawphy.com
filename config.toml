@@ -3,7 +3,10 @@ languageCode = "zh-cn"
 title = "走走停停看看"
 theme = "mini"
 
-hasCJKLanguage= true
+hasCJKLanguage = true
+googleAnalytics = "UA-2844055-2"
+disqusShortname = "shawphy"
+
 [permalinks]
 posts = "/:year/:month/:filename"
 
@@ -13,4 +16,8 @@ twitter = "https://twitter.com/shawphy"
 
 [params]
 author = "Shawphy"
+bio= "关注HTML,CSS,JavaScript,jQuery等前端开发"
+description="关注HTML,CSS,JavaScript,jQuery等前端开发"
 enableRSS = true
+enableComments = true
+enableGoogleAnalytics = true
