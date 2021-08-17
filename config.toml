@@ -1,4 +1,16 @@
-baseURL = 'http://example.org/'
-languageCode = 'en-us'
-title = 'My New Hugo Site'
+baseURL = "https://shawphy.com/"
+languageCode = "zh-cn"
+title = "走走停停看看"
 theme = "mini"
+
+hasCJKLanguage= true
+[permalinks]
+posts = "/:year/:month/:filename"
+
+[social]
+github = "https://github.com/shawphy"
+twitter = "https://twitter.com/shawphy"
+
+[params]
+author = "Shawphy"
+enableRSS = true
