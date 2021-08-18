@@ -1,4 +1,4 @@
-baseURL = "/"
+baseURL = "https://shawphy.com/"
 languageCode = "zh-cn"
 title = "走走停停看看"
 theme = "mini"
@@ -26,3 +26,4 @@ description = "关注 HTML, CSS, JavaScript, jQuery 等前端开发"
 enableRSS = true
 enableComments = true
 enableGoogleAnalytics = true
+copyright = '© Copyright 2008 - 2021 Shawphy'

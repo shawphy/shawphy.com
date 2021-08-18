@@ -1,6 +1,7 @@
 ---
 title: "从 WordPress 迁移到 Hugo"
 date: 2021-08-18T01:36:31+08:00
+url: /2021/08/migrate-from-wordpress-to-hugo.html
 tags:
     -   wordpress
     -   hugo
