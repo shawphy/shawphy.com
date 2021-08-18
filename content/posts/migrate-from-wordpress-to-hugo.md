@@ -29,3 +29,12 @@ posts = '/:year/:month/:filename'
 这样，就算迁移完成了🎉
 
 至于评论。。。也只能再说了。。。
+
+---
+Update:
+
+有趣的是，我发现 Cloudflare Pages 文档的 [Route matching](https://developers.cloudflare.com/pages/platform/serving-pages#route-matching) 里提到：
+
+> If an HTML file is found with a matching path to the current route requested, Pages will serve it. Pages will also redirect HTML pages to their extension-less counterparts: for instance, `/contact.html` will be redirected to `/contact`, and `/about/index.html` will be redirected to `/about/`.
+
+于是乎就不再需要页面规则，而是直接使用 `uglyurls = true` ，部署后的页面也能各项正常访问。换而言之，最后的最后，我让 Hugo 先丑化 URL，然后再让 Cloudflare 再自动美化了一下🤣
