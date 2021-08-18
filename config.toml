@@ -6,6 +6,7 @@ theme = "mini"
 hasCJKLanguage = true
 googleAnalytics = "UA-2844055-2"
 disqusShortname = "shawphy"
+uglyurls = true
 
 [permalinks]
 posts = "/:year/:month/:filename"
