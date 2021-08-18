@@ -10,14 +10,18 @@ disqusShortname = "shawphy"
 [permalinks]
 posts = "/:year/:month/:filename"
 
+[markup.highlight]
+guessSyntax = "true"
+style = "monokailight"
+
 [social]
 github = "https://github.com/shawphy"
 twitter = "https://twitter.com/shawphy"
 
 [params]
 author = "Shawphy"
-bio= "关注HTML,CSS,JavaScript,jQuery等前端开发"
-description="关注HTML,CSS,JavaScript,jQuery等前端开发"
+bio = "关注 HTML, CSS, JavaScript, jQuery 等前端开发"
+description = "关注 HTML, CSS, JavaScript, jQuery 等前端开发"
 enableRSS = true
 enableComments = true
 enableGoogleAnalytics = true
