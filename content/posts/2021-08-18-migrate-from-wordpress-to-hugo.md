@@ -1,7 +1,6 @@
 ---
 title: "从 WordPress 迁移到 Hugo"
 date: 2021-08-18T01:36:31+08:00
-url: /2021/08/migrate-from-wordpress-to-hugo.html
 tags:
     -   wordpress
     -   hugo
@@ -32,10 +31,27 @@ posts = '/:year/:month/:filename'
 至于评论。。。也只能再说了。。。
 
 ---
-Update:
+Update 2021-8-21:
 
 有趣的是，我发现 Cloudflare Pages 文档的 [Route matching](https://developers.cloudflare.com/pages/platform/serving-pages#route-matching) 里提到：
 
 > If an HTML file is found with a matching path to the current route requested, Pages will serve it. Pages will also redirect HTML pages to their extension-less counterparts: for instance, `/contact.html` will be redirected to `/contact`, and `/about/index.html` will be redirected to `/about/`.
 
 于是乎就不再需要页面规则，而是直接使用 `uglyurls = true` ，部署后的页面也能各项正常访问。换而言之，最后的最后，我让 Hugo 先丑化 URL，然后再让 Cloudflare 再自动美化了一下🤣
+
+---
+Update 2021-8-28
+
+当我把原来的文章从 Wordpress 导出之后才发现，原来我的担心完全是多余的。导出的md文件自带 `url` 的 frontmatter 字段，确保导出前后的 url 一致。但是我之后新开的文章每篇都要自己设置url我又觉得麻烦，尤其是 url 里还要设置日期。与此同时，导出的文件名都是非常规整的 `2021-08-18-migrate-from-wordpress-to-hugo.md` 这样，我觉得看起来很舒服，一眼就知道我这篇博客什么时候写的，还方便按照时间排序。如果这样的话就不能用前文的方式设置永久链接了，因为 `filename` 里额外包含了日期信息。搜索一番发现，可以这样设置。
+
+```toml
+[frontmatter]
+date = [":filename", ":default", ":fileModTime"]
+
+[permalinks]
+posts = "/:year/:month/:slug"
+```
+
+其中第一段是让从文件名里解析日期，这样就会让日期剩余部分自动变成 `:slug`，以本文为例，`:slug` 部分变为 `migrate-from-wordpress-to-hugo`，然后再用后面的方式设置永久链接即可。当然还是要 `uglyurls = true` 的。
+
+最后还有个小问题，虽然估计已经没什么人还在订阅我的博客了，但是我还是希望原先的 rss 订阅地址保持不变。我的 rss 订阅地址是 https://shawphy.com/feed ，但是 Hugo 里默认是 index.xml，并且无论我怎么设置都要多个 xml 的后缀，变成 https://shawphy.com/feed.xml 索性用 Cloudflare 的 [Redirects](https://developers.cloudflare.com/pages/platform/redirects) 功能拉倒。在 `static` 文件夹下建了一个 `_redirects` 的文件，内容为 `/feed /index.xml 301`，这就算搞定了。

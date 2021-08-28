@@ -2,14 +2,18 @@ baseURL = "https://shawphy.com/"
 languageCode = "zh-cn"
 title = "走走停停看看"
 theme = "mini"
+defaultContentLanguage = "zh"
 
 hasCJKLanguage = true
 googleAnalytics = "UA-2844055-2"
 disqusShortname = "shawphy"
 uglyurls = true
 
+[frontmatter]
+date = [":filename", ":default", ":fileModTime"]
+
 [permalinks]
-posts = "/:year/:month/:filename"
+posts = "/:year/:month/:slug"
 
 [markup.highlight]
 guessSyntax = "true"
