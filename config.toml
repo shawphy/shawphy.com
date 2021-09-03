@@ -25,8 +25,8 @@ twitter = "https://twitter.com/shawphy"
 
 [params]
 author = "Shawphy"
-bio = "关注 HTML, CSS, JavaScript, jQuery 等前端开发"
-description = "关注 HTML, CSS, JavaScript, jQuery 等前端开发"
+bio = "前端后端杂七杂八的内容"
+description = "前端后端杂七杂八的内容"
 enableRSS = true
 enableComments = true
 enableGoogleAnalytics = true
