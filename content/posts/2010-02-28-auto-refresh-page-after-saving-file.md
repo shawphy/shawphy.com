@@ -48,7 +48,7 @@ autocmd BufWritePost,FileWritePost *.html :call b:AutoRefresh()
 #### For Editplus
 
 如果你像我一样是Editplus用户的话，也很容易。如图  
-<a href="http://shawphy.com/2010/02/auto-refresh-page-after-saving-file.html/editplus2refreash" rel="attachment wp-att-182"><img loading="lazy" src="http://shawphy.com/wp-content/uploads/2010/02/editplus2refreash-300x245.png" alt="" title="editplus2refreash" width="300" height="245" class="alignnone size-medium wp-image-182" srcset="https://shawphy.com/wp-content/uploads/2010/02/editplus2refreash-300x245.png 300w, https://shawphy.com/wp-content/uploads/2010/02/editplus2refreash.png 502w" sizes="(max-width: 300px) 100vw, 300px" /></a>  
+<a href="http://shawphy.com/2010/02/auto-refresh-page-after-saving-file.html/editplus2refreash" rel="attachment wp-att-182"><img loading="lazy" src="../../wp-content/uploads/2010/02/editplus2refreash-300x245.png" alt="" title="editplus2refreash" width="300" height="245" class="alignnone size-medium wp-image-182" srcset="../../wp-content/uploads/2010/02/editplus2refreash-300x245.png 300w, ../../wp-content/uploads/2010/02/editplus2refreash.png 502w" sizes="(max-width: 300px) 100vw, 300px" /></a>\
 设置Auto Run: After Save里的，添加命令就行了。  
 <coolcode>cmd /c echo x >d:\refresh.firefox</coolcode>  
 只不过还是有点后遗症，随便什么文件保存它都会生成……  

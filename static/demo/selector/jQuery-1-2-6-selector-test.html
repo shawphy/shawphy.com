@@ -1,0 +1,134 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>jQuery 1.2.6 selector test</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="generator" content="editplus" />
+	<meta name="author" content="Shawphy(shawphy.com)" />
+	<link type="text/css" rel="stylesheet" rev="stylesheet" href="css/index.css" media="all" />
+	<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.2.6/jquery.min.js"></script>
+</head>
+<body>
+<div id="te~st" class="t1"></div>
+<div id="te`st" class="t1"></div>
+<div id="te!st" class="t1"></div>
+<div id="te@st" class="t1"></div>
+<div id="te$st" class="t1"></div>
+<div id="te%st" class="t1"></div>
+<div id="te^st" class="t1"></div>
+<div id="te&st" class="t1"></div>
+<div id="te(st" class="t1"></div>
+<div id="te)st" class="t1"></div>
+<div id="te_st" class="t1"></div>
+<div id="te-st" class="t1"></div>
+<div id="te=st" class="t1"></div>
+<div id="te+st" class="t1"></div>
+<div id="te{st" class="t1"></div>
+<div id="te}st" class="t1"></div>
+<div id="te[st" class="t1"></div>
+<div id="te]st" class="t1"></div>
+<div id="te\st" class="t1"></div>
+<div id="te|st" class="t1"></div>
+<div id="te;st" class="t1"></div>
+<div id="te:st" class="t1"></div>
+<div id="te'st" class="t1"></div>
+<div id="te/st" class="t1"></div>
+<div id="te?st" class="t1"></div>
+<div id="te.st" class="t1"></div>
+<div id="te>st" class="t1"></div>
+<div id="te,st" class="t1"></div>
+<script type="text/javascript">
+	$("div.t1").each(function() {
+		if ($(this).is(this.id.replace(/te(.*)st/g,"#te\\$1st"))) {
+			//$(this).html(this.id+" pass!");
+		} else {
+			$(this).html(this.id)
+		}
+	});
+</script>
+<div id="te~" class="t2"></div>
+<div id="te`" class="t2"></div>
+<div id="te!" class="t2"></div>
+<div id="te@" class="t2"></div>
+<div id="te$" class="t2"></div>
+<div id="te%" class="t2"></div>
+<div id="te^" class="t2"></div>
+<div id="te&" class="t2"></div>
+<div id="te(" class="t2"></div>
+<div id="te)" class="t2"></div>
+<div id="te_" class="t2"></div>
+<div id="te-" class="t2"></div>
+<div id="te=" class="t2"></div>
+<div id="te+" class="t2"></div>
+<div id="te{" class="t2"></div>
+<div id="te}" class="t2"></div>
+<div id="te[" class="t2"></div>
+<div id="te]" class="t2"></div>
+<div id="te\" class="t2"></div>
+<div id="te|" class="t2"></div>
+<div id="te;" class="t2"></div>
+<div id="te:" class="t2"></div>
+<div id="te'" class="t2"></div>
+<div id="te/" class="t2"></div>
+<div id="te?" class="t2"></div>
+<div id="te." class="t2"></div>
+<div id="te>" class="t2"></div>
+<div id="te," class="t2"></div>
+<script type="text/javascript">
+	$("div.t2").each(function() {
+		try {
+			if ($(this).is(this.id.replace(/te(.*)/g,"#te\\$1"))) {
+				//$(this).html(this.id+" pass!");
+			} else {
+				$(this).html(this.id)
+			}
+		}
+		catch (e) {
+			$(this).html(this.id)
+		}
+	});
+</script>
+<div id="~st" class="t3"></div>
+<div id="`st" class="t3"></div>
+<div id="!st" class="t3"></div>
+<div id="@st" class="t3"></div>
+<div id="$st" class="t3"></div>
+<div id="%st" class="t3"></div>
+<div id="^st" class="t3"></div>
+<div id="&st" class="t3"></div>
+<div id="(st" class="t3"></div>
+<div id=")st" class="t3"></div>
+<div id="_st" class="t3"></div>
+<div id="-st" class="t3"></div>
+<div id="=st" class="t3"></div>
+<div id="+st" class="t3"></div>
+<div id="{st" class="t3"></div>
+<div id="}st" class="t3"></div>
+<div id="[st" class="t3"></div>
+<div id="]st" class="t3"></div>
+<div id="\st" class="t3"></div>
+<div id="|st" class="t3"></div>
+<div id=";st" class="t3"></div>
+<div id=":st" class="t3"></div>
+<div id="'st" class="t3"></div>
+<div id="/st" class="t3"></div>
+<div id="?st" class="t3"></div>
+<div id=".st" class="t3"></div>
+<div id=">st" class="t3"></div>
+<div id=",st" class="t3"></div>
+<script type="text/javascript">
+	$("div.t3").each(function() {
+		try {
+			if ($(this).is(this.id.replace(/(.*)st/g,"#\\$1st"))) {
+				//$(this).html(this.id+" pass!");
+			} else {
+				$(this).html(this.id)
+			}
+		}
+		catch (e) {
+			$(this).html(this.id)
+		}
+	});
+</script>
+</body>
+</html>

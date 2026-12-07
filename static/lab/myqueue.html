@@ -1,0 +1,72 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<title>myQueue</title>
+	<meta name="generator" content="editplus" />
+	<meta name="author" content="Shawphy(shawphy.com)" />
+</head>
+<body>
+点击页面立即结束函数队列
+<div id="test"></div>
+<script type="text/javascript">
+	var myQueue=function(fnArr){
+		//将队列放入fnArr
+		this.fnArr=fnArr||[];
+	};
+	myQueue.prototype={
+		fnArr:[],
+		queue:function(fn) {
+			//如果是函数数组，则依次放入
+			if (fn[0]) {
+				for (var i=0; fn[i];this.fnArr.push(fn[i++])){}
+			} else {
+				this.fnArr.push(fn);
+			}
+		},
+		dequeue:function() {
+			//弹出剩余的第一个函数并执行
+			(this.fnArr.shift()||function(){})();
+		},
+		clear:function() {
+			this.fnArr=[];
+		}
+	};
+
+
+	var test=document.getElementById("test");
+	//创建一个实例
+	var foo=new myQueue([
+		function() {test.innerHTML+=9;setTimeout("foo.dequeue()",1000);},
+		function() {test.innerHTML+=8;setTimeout("foo.dequeue()",1000);},
+		function() {test.innerHTML+=7;setTimeout("foo.dequeue()",1000);},
+		function() {test.innerHTML+=6;setTimeout("foo.dequeue()",1000);},
+		function() {test.innerHTML+=5;setTimeout("foo.dequeue()",1000);},
+		function() {test.innerHTML+=4;setTimeout("foo.dequeue()",1000);},
+		function() {test.innerHTML+=3;setTimeout("foo.dequeue()",1000);}
+	]);
+	//添加一组函数
+	foo.queue([
+		function() {
+			test.innerHTML+=2;
+			setTimeout("foo.dequeue()",1000);
+		},
+		function() {
+			test.innerHTML+=1;
+			setTimeout("foo.dequeue()",1000);
+		}
+	]);
+	//添加一个函数
+	foo.queue(function() {
+			test.innerHTML+="结束";
+		setTimeout("foo.dequeue()",1000);
+	});
+	//点击页面清空队列
+	document.onclick=function() {
+		foo.clear();
+	}
+	//执行队列中第一个函数
+	foo.dequeue();
+</script>
+</body>
+</html>

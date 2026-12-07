@@ -4,7 +4,7 @@ author: Shawphy
 type: post
 date: 2010-08-31T16:18:43+00:00
 url: /2010/09/no-ppt-html5-rocks.html
-featured_image: http://shawphy.com/wp-content/uploads/2010/09/HTML5-Presentation-574x198.png
+featured_image: wp-content/uploads/2010/09/HTML5-Presentation-574x198.png
 views:
   - 23771
 categories:
@@ -18,7 +18,7 @@ categories:
 本人虽然不是全职前端，但也算半个前端，  
 也有这样的想法，最近就自己弄了一个。
 
-[<img loading="lazy" src="http://shawphy.com/wp-content/uploads/2010/09/HTML5-Presentation.png" alt="" title="HTML5-展示" width="574" height="318" class="alignnone size-full wp-image-209" srcset="https://shawphy.com/wp-content/uploads/2010/09/HTML5-Presentation.png 574w, https://shawphy.com/wp-content/uploads/2010/09/HTML5-Presentation-300x166.png 300w" sizes="(max-width: 574px) 100vw, 574px" />][1]
+[<img loading="lazy" src="../../wp-content/uploads/2010/09/HTML5-Presentation.png" alt="" title="HTML5-展示" width="574" height="318" class="alignnone size-full wp-image-209" srcset="../../wp-content/uploads/2010/09/HTML5-Presentation.png 574w, ../../wp-content/uploads/2010/09/HTML5-Presentation-300x166.png 300w" sizes="(max-width: 574px) 100vw, 574px" />][1]
 
 实现了如下功能：  
 空格翻页（展示的时候空格是最容易按，也最不容易按错、多按，虚按的。）  

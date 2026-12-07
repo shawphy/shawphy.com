@@ -1,0 +1,101 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title> new document </title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="generator" content="editplus" />
+	<meta name="author" content="" />
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<script type="text/javascript" src="jquery.js"></script>
+	<script type="text/javascript">
+	<!--
+		$(function() {
+			$("#gj").click(function() {
+				$.getJSON("json.asp",function(json) {
+					alert(json.addressbook[0].address.city);
+				});
+			});
+			$("#aj").click(function() {
+				$.ajax({
+					type:"post",
+					url:"json.asp",
+					dataType:"json",
+					data:{abc:"ab"},
+					success:function(json) {
+						alert(json.addressbook[1].name);
+					},
+					error:function() {
+						alert("error");
+					}
+				});
+			});
+			$("#xxx").click(function() {
+				alert(abc());
+			})
+		})
+				function abc() {
+					return $.ajax({
+						async:false,
+						type:"post",
+						url:"http://shawphy.com/feed.asp",
+						dataType:"xml",
+						data:{abc:"ab"}
+						}).responseText;
+				};
+
+	//-->
+	</script>
+</head>
+
+<body>
+<button id="aj">用ajax获取json.addressbook[1].name</button>
+<button id="gj">用getJSON获取json.addressbook[0].address.city</button>
+<p>json:<pre>{
+	"addressbook": [{
+		"name":"peter1",
+		"address":{
+			"city":"New York1",
+			"street":"abc rd",
+			"no":"1"
+		}
+	},
+	{
+		"name":"peter2",
+		"address":{
+			"city":"New York2",
+			"street":"abc rd",
+			"no":"1"
+		}
+	}]
+}
+</pre></p>
+<p>js:<pre>		$(function() {
+			$("#gj").click(function() {
+				$.getJSON("json.asp",function(json) {
+					alert(json.addressbook[0].address.city);
+				})
+			});
+			$("#aj").click(function() {
+				$.ajax({
+					type:"post",
+					url:"json.asp",
+					dataType:"json",
+					data:{abc:"ab"},
+					success:function(json) {
+						alert(json.addressbook[1].address.city);
+					},
+					error:function() {
+						alert("error");
+					}
+				});
+			});
+		})
+		$("#index_pagelist>a").each(function() {
+			$(this).attr("href","html/sdown/"+$(this).attr("href"))
+		})
+
+</pre></p>
+要获取更多json参考，请访问 <a href="http://www.json.org/json-zh.html">http://www.json.org/json-zh.html</a>
+</body>
+</html>

@@ -3,7 +3,7 @@ locale = "zh-CN"
 title = "走走停停看看"
 theme = "ananke"
 defaultContentLanguage = "zh"
-copyright = '© Copyright 2008 - 2021 Shawphy'
+copyright = '© 2008–2021 Shawphy'
 
 hasCJKLanguage = true
 uglyURLs = true

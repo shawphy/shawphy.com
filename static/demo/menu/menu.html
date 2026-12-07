@@ -1,0 +1,71 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<title>很好</title>
+	<style type="text/css" title="">
+		* {
+			padding: 0;
+			margin: 0;
+		}
+		#menuWrap{
+			top:100px;
+			left:100px;
+			width: 500px;
+			height:120px;
+			overflow:hidden;
+			position:relative;
+			background-color: #eee;
+			border:1px solid #ccc;
+
+		}
+		#menuWrap ul{
+			margin-top:10px;
+			width: 1000px;
+		}
+		#menuWrap li{
+			float:left;
+			height:100px;
+			width:98px;
+			list-style:none;
+			color:white;
+			background-color: #64A7E4;
+			border: 1px solid #4188CF;
+		}
+	</style>
+	<script type="text/javascript" src="jquery.js"></script>
+	<script type="text/javascript">
+	<!--
+		jQuery(function($) {
+			$("#menuWrap").mousemove(function(e) {
+				var xx=e.originalEvent.x||e.originalEvent.layerX||0;
+				var yy=e.originalEvent.y||e.originalEvent.layerY||0;
+				if (xx<50) xx=50
+				if ( xx > 450) xx=450
+				$("#menu").stop(true).animate({"marginLeft":parseInt(0-(xx-50)/399*300)},600,"easeOutBack");
+			});
+		});
+	jQuery.easing.easeOutBack=function (x, t, b, c, d, s) {
+			if (s == undefined) s = 1.70158;
+			return c*((t=t/d-1)*t*((s+1)*t + s) + 1) + b;
+	}
+	//-->
+	</script>
+</head>
+<body>
+<div id="menuWrap" class="">
+	<ul id="menu">
+		<li>1</li>
+		<li>2</li>
+		<li>3</li>
+		<li>4</li>
+		<li>5</li>
+		<li>6</li>
+		<li>7</li>
+		<li>8</li>
+	</ul>
+</div>
+
+<a href="menu.rar">下载</a>
+</body>
+</html>

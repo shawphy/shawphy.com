@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title> new document </title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="generator" content="editplus" />
+	<meta name="author" content="" />
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<link type="text/css" rel="stylesheet" rev="stylesheet" href="css/index.css" media="all" />
+	<script type="text/javascript" src="../json/jquery.js"></script>
+<script type="text/javascript">
+<!--
+function tipUpdown(obj){
+	var objorg=obj.css("top").replace(/px/,"")-0;
+	for(var i=0;i<10;i++){
+		(function(){
+			var b=i;
+			setTimeout(function(){
+				obj.css({"top":b*1+objorg+"px"})
+			},b*20);
+			setTimeout(function(){
+				obj.css({"top":b*1+objorg+"px"})
+			},400-b*20);
+		})();
+	};
+};
+//-->
+</script>
+</head>
+
+<body>
+<div id="ab" class="" style="position:relative;background:red;width:10px;height:10px;top:55px;left:100px;">
+	
+</div>
+<script type="text/javascript">
+<!--
+	setInterval('tipUpdown($("#ab"))',1000)
+//-->
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+@charset "utf-8";
+
+/*-------------------------------------
+Green Style
+
+version:	1.0
+author:		Shawphy
+email:		shawphy@gmail.com
+website:	http://shawphy.com/
+-------------------------------------*/
+
+/* =Test
+-------------------------------------*/
+#header{background: rgb(155,187,89);}
+#wrapper{background:}
+#sidebar{background:  rgb(194,214,154)}
+#content{background: rgb(234,241,221)}
+#footer{background: rgb(215,228,188)}

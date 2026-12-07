@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>How to style HTML5 &lt;meter&gt; tag</title>
+
+    <style>
+		meter{width: 25%;margin-top: 20px;}
+		meter.custom::-webkit-meter-bar {
+		  background: #FFF;
+		}
+		meter.custom::-webkit-meter-optimum-value {
+		  background: linear-gradient(to bottom, #62c462, #51a351);
+		}
+		meter.custom::-webkit-meter-suboptimum-value {
+		  background: linear-gradient(to bottom, #fbb450, #f89406);
+		}
+		meter.custom::-webkit-meter-even-less-good-value {
+		  background: linear-gradient(to bottom, #ee5f5b, #bd362f);
+		}
+    </style>
+  </head>
+  <body>
+    <h1>How to style HTML5 &lt;meter&gt; tag</h1>
+   	<meter min="0" max="30" optimum="30" low="10" high="20" value="5">5</meter><br>
+	<meter min="0" max="30" optimum="30" low="10" high="20" value="15">15</meter><br>
+	<meter min="0" max="30" optimum="30" low="10" high="20" value="25">25</meter><br>
+	<br>
+	<meter min="0" max="30" optimum="30" low="10" high="20" value="5" class="custom">5</meter><br>
+	<meter min="0" max="30" optimum="30" low="10" high="20" value="15" class="custom">15</meter><br>
+	<meter min="0" max="30" optimum="30" low="10" high="20" value="25" class="custom">25</meter><br>
+	<blockquote>
+		<code>
+	      meter::-webkit-meter-bar {<br>
+	      &nbsp;&nbsp;&nbsp;&nbsp;background: #FFF;<br>
+	      }<br>
+	      meter::-webkit-meter-optimum-value {<br>
+	      &nbsp;&nbsp;&nbsp;&nbsp;background: linear-gradient(to bottom, #62c462, #51a351);<br>
+	      }<br>
+	      meter::-webkit-meter-suboptimum-value {<br>
+	      &nbsp;&nbsp;&nbsp;&nbsp;background: linear-gradient(to bottom, #fbb450, #f89406);<br>
+	      }<br>
+	      meter::-webkit-meter-even-less-good-value {<br>
+	      &nbsp;&nbsp;&nbsp;&nbsp;background: linear-gradient(to bottom, #ee5f5b, #bd362f);<br>
+	      }
+
+		</code>
+	</blockquote>
+  </body>
+</html>

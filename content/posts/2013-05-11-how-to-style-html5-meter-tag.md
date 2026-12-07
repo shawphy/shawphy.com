@@ -10,7 +10,7 @@ categories:
   - CSS
 
 ---
-[<img loading="lazy" src="http://shawphy.com/wp-content/uploads/2013/05/meter1.png" alt="meter" width="269" height="234" class="alignnone size-full wp-image-239" />][1]
+[<img loading="lazy" src="../../wp-content/uploads/2013/05/meter1.png" alt="meter" width="269" height="234" class="alignnone size-full wp-image-239" />][1]
 
 HTML5种的meter元素非常有用，然而默认样式总是跟不上时代的步伐，所以琢磨了一下自定义样式的方式，仅适用于webkit内核的浏览器。Chrome 26 测试通过。分享给大家。颜色取自 <a href="http://twitter.github.io/bootstrap/base-css.html#buttons" title="Bootstrap" target="_blank">Bootstrap Button</a>。
 
@@ -37,4 +37,4 @@ background: linear-gradient(to bottom, #ee5f5b, #bd362f);
 扩展阅读：  
 <a href="http://www.zhangxinxu.com/wordpress/2013/02/html5-progress-element-style-control/" title="HTML5 progress元素的样式控制、兼容与实例" target="_blank">HTML5 progress元素的样式控制、兼容与实例</a>
 
- [1]: http://shawphy.com/wp-content/uploads/2013/05/meter1.png
+ [1]: ../../wp-content/uploads/2013/05/meter1.png

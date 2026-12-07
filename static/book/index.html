@@ -1,0 +1,414 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<title>锋利的jQuery--官方站点</title>
+	<link rel="stylesheet" type="text/css" href="css/cssreset.css" />
+	<link rel="stylesheet" type="text/css" href="css/style.css" />
+	<script type="text/javascript" src="js/jquery-1.3.2.min.js"></script>
+	<script> 
+	/*控制滚动条滚动插件*/
+	jQuery.fn.scrollTo = function(speed) {
+		var targetOffset = $(this).offset().top;
+		$('html,body').stop().animate({scrollTop: targetOffset}, speed);
+		return this;
+	}; 
+	$(function(){
+		/*导航*/
+		$("#inNav a").click(function(){
+			var target_id = $(this).attr("href");
+			$(target_id).scrollTo(500);
+			return false;
+		});
+		/*回到顶部*/
+		$("#goheader a").click(function(){
+			$("body").scrollTo(500);
+			return false;
+		});
+		/*回到顶部跟随滚动条滚动*/
+		var goheaderPos = $("#goheader").offset().top;
+		$(window).scroll(function (){ 
+			var offsetTop = goheaderPos + $(window).scrollTop() +"px";
+			$("#goheader").animate({top : offsetTop },{ duration:400 , queue:false });
+		});
+		/*非本站超链接处理*/
+		$("a:not([href*=shawphy.com])").not("[href^=#]")
+						.after('<img src="img/external.png" class="imglink" alt="站外链接">')
+						.attr({ target: "_blank" });
+
+		/*前言 更多 */
+		$("p.hide").hide();
+		$('<a href="#" class="more">更多...</a>').click(function(){
+			$("p.hide").fadeIn();
+			$(this).fadeOut();
+			return false;
+		}).appendTo( $("#intro").next() ); 
+		$("p.hide").css("cursor","pointer").click(function(){
+			$("p.hide").hide();
+			$("a.more").fadeIn();
+		});
+		/*章节导航*/
+		var times = null;
+		$("#navigation ul.chapternav li a").mouseover(function(){
+			var $_self = $(this);
+			times = setTimeout(function(){
+				var $li_a =  $("#navigation ul.chapternav li a");
+				$li_a.removeClass("active");
+				$_self.addClass("active");
+				var index = $li_a.index( $_self );
+				$("#navigation div.chapter").eq(index).show().siblings().hide();
+			},200);
+			return false;
+		}).mouseout(function(){
+			if(times){clearTimeout(times);}
+		}).eq(0).mouseover();
+
+		$("#navigation ul.chapternav li a").click(function(){
+			return false;
+		});
+	});
+	</script>
+</head>
+<body>
+	<div id="contain">
+		<noscript>
+			<a href="#" style="color:red;font-weight:bold;">温馨提示：你的浏览器已经禁用了JavaScript！</a>
+		</noscript>
+		<h1 id="logo">锋利的jQuery</h1>
+		<h3>作者：<a href="http://www.cssrain.cn">单东林</a>，<a href="http://www.shawphy.com">张晓菲</a>，魏然</h3>
+		<ol id="inNav">
+			<li><a href="#intro">书籍前言</a></li>
+			<li><a href="#toc">书籍目录</a></li>
+			<li><a href="#code">实例下载</a></li>
+			<li><a href="#sale">在线购买</a></li>
+			<li><a href="#feedback">读者反馈</a></li>
+			<li><a href="#error">勘误</a></li>
+		</ol>
+		<small>本页最后更新时间:2009.05.29</small>
+		<h2 id="intro">书籍前言:</h2>
+		<p>一年前我认识了它---jQuery，从此就一发不可收拾。有人说：jQuery是毒药，会使人不思进取，放弃原生的JavaScript的学习。不过从我的经验看来，事实并不是这样，笔者正是由于jQuery，才对JavaScript这门语言感兴趣，直至爱上JavaScript。兴趣是最好的老师。现在我时不时会想：这个程序利用jQuery是这么实现，那么利用JavaScript怎么来实现呢。以前，我喜欢用jQuery去改写原生的JavaScript效果。现在，我更喜欢利用原生的JavaScript来改写jQuery的程序。对我来说，借鉴jQuery的编程思路来编写其它JavaScript程序已经让我乐此不疲。</p>
+		<p class="hide">曾经有朋友问我为什么最终选择jQuery。说实话，这个也说不上为什么，也许是当初jQuery给我的第一印象非常好的原因吧。它非常容易上手，它的大部分思想都是从HTML和CSS的结构中借鉴而来的，所以编程经验不多的设计师能够快速学会使用该库。记得那时候的我经常会在用jQuery做出的某种动态效果后而高兴不已，常常惊叹于jQuery如此小巧，却有如此强大的功能。</p>
+		<p class="hide">在以前学习jQuery的时候，互联网并没有现在这么多资料，完全是靠自己看国外的网站的资料，每看完一个方法后，我都会做一点笔记，然后发布到Blog(cssrain.cn)上，和网友们分享。时间一长，笔记的内容已经非常充足了。这本书的内容也就是从笔记衍生而来，相对于Blog的笔记，书的内容更加系统。</p>
+		<p class="hide">本书适合所有对jQuery技术感兴趣的Web设计者，前台编程人员。阅读此书需要有一定的HTML、CSS和JavaScript知识。</p>
+		<h2 id="toc">书籍目录:</h2>
+        <div id="navigation">
+        	<ul class="chapternav">
+            	<li><a href="#navone" >第1章</a></li>
+                <li><a href="#navtwo" >第2章</a></li>
+                <li><a href="#navthree" >第3章</a></li>
+                <li><a href="#navfour" >第4章</a></li>
+                <li><a href="#navfive" >第5章</a></li>
+                <li><a href="#navsix" >第6章</a></li>
+                <li><a href="#navseven" >第7章</a></li>
+                <li><a href="#naveight" >第8章</a></li>
+                <li><a href="#navnine" >附&nbsp;录</a></li>
+            </ul>
+            <div class="navigationwrap">
+				<div class="chapter navone" id="navone">
+					<h4>第一章  认识jQuery</h4>
+					<ul>
+						<li>1.1  JavaScript和JavaScript库</li>
+						<li class="chapter_children_nav">1.1.1  JavaScript简介</li>
+						<li class="chapter_children_nav">1.1.2  JavaScript库作用及对比</li>
+						<li>1.2  加入jQuery</li>
+						<li class="chapter_children_nav">1.2.1  jQuery简介</li>
+						<li class="chapter_children_nav">1.2.2  jQuery的优势</li>
+						<li>1.3  编写简单jQuery代码</li>
+						<li class="chapter_children_nav">1.3.1  配置jQuery环境</li>
+						<li class="chapter_children_nav">1.3.2  编写简单的jQuery代码</li>
+						<li class="chapter_children_nav">1.3.3  jQuery代码风格</li>
+						<li>1.4  jQuery对象和DOM对象</li>
+						<li class="chapter_children_nav">1.4.1  简介DOM对象和jQuery对象</li>
+						<li class="chapter_children_nav">1.4.2  jQurey对象和DOM对象的相互转换</li>
+						<li class="chapter_children_nav">1.4.3  实例研究</li>
+						<li>1.5  解决jQuery和其它库的冲突</li>
+						<li>1.6  jQuery开发工具和插件</li>
+						<li>1.7  小结</li>
+					</ul>
+					<div class="tips">
+						<h5>本章主要内容：</h5>
+						<p>
+						第1章首先介绍了JavaScript以及各种JavaScript库的作用和对比。然后介绍了jQuery以及jQuery的优势，接下来介绍了配置jQuery环境，编写简单的jQuery代码和jQuery代码的风格。最后对jQuery对象和DOM对象的相互转换，jQuery和其他库的冲突两个常见问题进行了详细描述。此外，本章还介绍了几款jQuery的开发工具和插件。本章是全书的基础。
+						</p>
+					</div>
+				</div>
+				<div class="chapter navtwo" id="navtwo">
+					<h4>第二章  jQuery选择器</h4>
+					<ul>
+						<li>2.1  jQuery选择器是什么</li>
+						<li>2.2  jQuery选择器的优势</li>
+						<li>2.3  jQuery选择器</li>
+						<li class="chapter_children_nav">2.3.1  基本选择器</li>
+						<li class="chapter_children_nav">2.3.2  层次选择器</li>
+						<li class="chapter_children_nav">2.3.3  过滤选择器</li>
+						<li class="chapter_children_nav">2.3.4  表单选择器</li>
+						<li>2.4  应用jQuery改写示例</li>
+						<li>2.5  选择器中的一些注意事项</li>
+						<li class="chapter_children_nav">2.5.1  选择器中含有特殊符号的注意事项</li>
+						<li class="chapter_children_nav">2.5.2  选择器中含有空格的注意事项</li>
+						<li>2.6  案例研究——某网站品牌列表的效果</li>
+						<li>2.7	还有其它选择器么</li>
+						<li class="chapter_children_nav">2.7.1  jQuery提供的选择器不够用</li>
+						<li class="chapter_children_nav">2.7.2  其它使用CSS选择器的方法</li>
+						<li>2.8  小结</li>
+					</ul>
+					<div class="tips">
+						<h5>本章主要内容：</h5>
+						<p>
+						第2章的重点是选择器。首先介绍了CSS选择器，jQuery选择器和选择器的优势。然后分门别类的详细介绍了选择器，比如基本选择器、层次选择器、过滤选择器和表单选择器等等，其中还介绍了选择器中的注意事项。对每个选择器都提供了实例代码，力图使读者更快的掌握jQuery的选择器使用。最后通过案例研究来巩固选择器。此外，本章还介绍了几款其它的CSS选择器。本章是学习jQuery的核心基础。
+						</p>
+					</div>
+				</div>
+				<div class="chapter navthree" id="navthree">
+					<h4>第三章  jQuery中的DOM操作</h4>
+					<ul>
+						<li>3.1  DOM操作的分类</li>
+						<li>3.2  jQuery中的DOM操作</li>
+						<li class="chapter_children_nav">3.2.1  查找节点</li>
+						<li class="chapter_children_nav">3.2.2  创建节点</li>
+						<li class="chapter_children_nav">3.2.3  插入节点</li>
+						<li class="chapter_children_nav">3.2.4  删除节点</li>
+						<li class="chapter_children_nav">3.2.5  复制节点</li>
+						<li class="chapter_children_nav">3.2.6  替换节点</li>
+						<li class="chapter_children_nav">3.2.7  包裹节点</li>
+						<li class="chapter_children_nav">3.2.8  属性操作</li>
+						<li class="chapter_children_nav">3.2.9  样式操作</li>
+						<li class="chapter_children_nav">3.2.10  设置和获取HTML、文本和值</li>
+						<li class="chapter_children_nav">3.2.11  遍历节点树</li>
+						<li class="chapter_children_nav">3.2.12  CSS-DOM操作</li>
+						<li>3.3  案例研究——某网站超链接和图片提示效果</li>
+						<li>3.4  小结</li>
+					</ul>
+					<div class="tips">
+						<h5>本章主要内容：</h5>
+						<p>
+						第3章的重点是DOM操作。首先介绍了DOM操作的分类。然后通过例子详细的介绍了jQuery中的DOM操作以及利用jQuery是如何简化DOM操作的。最后通过案例研究来巩固DOM操作。本章是学习jQuery的DOM操作的基础。
+						</p>
+					</div>
+				</div>
+				<div class="chapter navfour" id="navfour">
+					<h4>第四章  jQuery中的事件和动画</h4>
+					<ul>
+						<li>4.1  jQuery中的事件</li>
+						<li class="chapter_children_nav">4.1.1  DOM，你准备好了吗</li>
+						<li class="chapter_children_nav">4.1.2  事件绑定</li>
+						<li class="chapter_children_nav">4.1.3  合成事件</li>
+						<li class="chapter_children_nav">4.1.4  事件冒泡</li>
+						<li class="chapter_children_nav">4.1.5  事件对象的属性</li>
+						<li class="chapter_children_nav">4.1.6  移除事件</li>
+						<li class="chapter_children_nav">4.1.7  模拟操作</li>
+						<li class="chapter_children_nav">4.1.8  bind()的其它用法</li>
+						<li>4.2  jQuery中的动画</li>
+						<li class="chapter_children_nav">4.2.1  show()和hide()</li>
+						<li class="chapter_children_nav">4.2.2  fadeIn()和fadeOut()</li>
+						<li class="chapter_children_nav">4.2.3  slideUp()和slideDown()</li>
+						<li class="chapter_children_nav">4.2.4  自定义动画方法animate()</li>
+						<li class="chapter_children_nav">4.2.5  动画回调函数</li>
+						<li class="chapter_children_nav">4.2.6  停止动画和判断是否处于动画状态</li>
+						<li class="chapter_children_nav">4.2.7  其它动画方法</li>
+						<li class="chapter_children_nav">4.2.8  动画方法概括</li>
+						<li>4.3  某视频网站视频展示效果实例</li>
+						<li>4.4  小结</li>
+					</ul>
+					<div class="tips">
+						<h5>本章主要内容：</h5>
+						<p>
+						第4章分为2个部分。第1部分是介绍jQuery中的事件。第2部分是介绍jQuery中的动画。在第1部分中，详细介绍了jQuery中的事件方法，比如事件绑定、合成事件、事件冒泡、事件对象的属性、移除事件、模拟事件等。在第2部分中，详细介绍了jQuery中的动画方法，比如普通动画，渐显动画，自定义动画等。在讲解动画的过程中，还特意介绍了在制作动画过程中常见的一些问题。最后通过案例研究来加强对事件和动画的理解。本章是学习jQuery的事件和动画的基础。
+						</p>
+					</div>
+				</div>
+				<div class="chapter navfive" id="navfive">
+					<h4>第五章  jQuery对表单、表格的操作及更多应用</h4>
+					<ul>
+						<li>5.1  表单应用</li>
+						<li class="chapter_children_nav">5.1.1  单行文本框应用</li>
+						<li class="chapter_children_nav">5.1.2  多行文本框应用</li>
+						<li class="chapter_children_nav">5.1.3  复选框应用</li>
+						<li class="chapter_children_nav">5.1.4  下拉框应用</li>
+						<li class="chapter_children_nav">5.1.5  表单验证</li>
+						<li>5.2  表格应用</li>
+						<li class="chapter_children_nav">5.2.1  表格变色</li>
+						<li class="chapter_children_nav">5.2.2  表格展开关闭</li>
+						<li class="chapter_children_nav">5.2.3  表格内容筛选</li>
+						<li>5.3  其它应用</li>
+						<li class="chapter_children_nav">5.3.1  网页字体大小</li>
+						<li class="chapter_children_nav">5.3.2  网页选项卡</li>
+						<li class="chapter_children_nav">5.3.3  网页换肤</li>
+						<li>5.4  小结</li>
+					</ul>
+					<div class="tips">
+						<h5>本章主要内容：</h5>
+						<p>
+						第5章是实例演练。首先针对Web中常见的表单操作进行了讲解，包括单行文本框应用、多行文本框应用、复选框应用、下拉框应用和表单验证。然后针对常见的表格操作进行了讲解，包括表格变色、表格展开关闭和表格内容筛选。最后对常见的网页操作，包括网页字体大小、网页选项卡和网页换肤等应用进行了讲解，相信读者在本章可以找到很多与项目相关的示例和说明。同时，本章也是对前面4章的知识的一个巩固。
+						</p>
+					</div>
+				</div>
+				<div class="chapter navsix" id="navsix">
+					<h4>第六章jQuery与Ajax的应用</h4>
+					<ul>
+						<li>6.1  Ajax的优势和不足</li>
+						<li class="chapter_children_nav">6.1.1  Ajax的优势</li>
+						<li class="chapter_children_nav">6.1.2  Ajax的不足</li>
+						<li>6.2  Ajax的XMLHttpRequest对象</li>
+						<li>6.3  安装Web环境——AppServ</li>
+						<li>6.4  编写第一个Ajax例子</li>
+						<li>6.5  jQuery中的Ajax</li>
+						<li class="chapter_children_nav">6.5.1  load()方法</li>
+						<li class="chapter_children_nav">6.5.2  $.get()和$.post()方法</li>
+						<li class="chapter_children_nav">6.5.3  $.getScript()和$.getJson()</li>
+						<li class="chapter_children_nav">6.5.4  $.ajax()方法</li>
+						<li>6.6  序列化元素</li>
+						<li>6.7  jQuery中的Ajax全局事件</li>
+						<li>6.8  基于jQuery的AJAX聊天程序</li>
+						<li class="chapter_children_nav">6.8.1  基本设想</li>
+						<li class="chapter_children_nav">6.8.2  设计数据库</li>
+						<li class="chapter_children_nav">6.8.3  服务端处理</li>
+						<li class="chapter_children_nav">6.8.4  客户端处理</li>
+						<li class="chapter_children_nav">6.8.5  客户端代码</li>
+						<li class="chapter_children_nav">6.8.6  整合代码</li>
+						<li>6.9  小结</li>
+					</ul>
+					<div class="tips">
+						<h5>本章主要内容：</h5>
+						<p>
+						第6章的重点是Ajax应用。首先介绍了Ajax技术的优势和不足以及Ajax的核心对象XMLHttpRequest。然后介绍jQuery中的Ajax解决方案，比如load(),$.get(),$.post(),$.ajax()等。通过这些方法和DOM操作的结合将大大简化Ajax的开发。接下来介绍了Ajax中的序列化元素和全局事件。最后通过制作Ajax聊天程序作为案例研究来巩固Ajax操作。本章是学习jQuery的Ajax应用的基础。
+						</p>
+					</div>
+				</div>
+				<div class="chapter navseven" id="navseven">
+					<h4>第七章  插件的使用和写法</h4>
+					<ul>
+						<li>7.1  jQuery表单验证插件——Validation</li>
+						<li class="chapter_children_nav">7.1.1  介绍</li>
+						<li class="chapter_children_nav">7.1.2  下载地址</li>
+						<li class="chapter_children_nav">7.1.3  快速上手</li>
+						<li class="chapter_children_nav">7.1.4  不同的验证写法</li>
+						<li class="chapter_children_nav">7.1.5  验证信息</li>
+						<li class="chapter_children_nav">7.1.6  自定义验证规则</li>
+						<li class="chapter_children_nav">7.1.7  API</li>
+						<li>7.2  jQuery表单插件——Form</li>
+						<li class="chapter_children_nav">7.2.1  介绍</li>
+						<li class="chapter_children_nav">7.2.2  下载地址</li>
+						<li class="chapter_children_nav">7.2.3  快速上手</li>
+						<li class="chapter_children_nav">7.2.4  核心方法——ajaxForm()和ajaxSubmit()</li>
+						<li class="chapter_children_nav">7.2.5  ajaxForm()和ajaxSubmit()的参数</li>
+						<li class="chapter_children_nav">7.2.6  表单提交之前验证表单</li>
+						<li class="chapter_children_nav">7.2.7  API</li>
+						<li>7.3  动态绑定事件插件——livequery</li>
+						<li class="chapter_children_nav">7.3.1  介绍</li>
+						<li class="chapter_children_nav">7.3.2  下载地址</li>
+						<li class="chapter_children_nav">7.3.3  快速上手</li>
+						<li class="chapter_children_nav">7.3.4  与复杂选择器结合使用</li>
+						<li class="chapter_children_nav">7.3.5  触发回调函数</li>
+						<li class="chapter_children_nav">7.3.6  对于插件开发</li>
+						<li class="chapter_children_nav">7.3.7 API</li>
+						<li>7.4  jQuery UI插件</li>
+						<li class="chapter_children_nav">7.4.1  jQuery UI介绍</li>
+						<li class="chapter_children_nav">7.4.2  下载地址</li>
+						<li class="chapter_children_nav">7.4.3  快速上手</li>
+						<li class="chapter_children_nav">7.4.4  跟单击事件冲突</li>
+						<li class="chapter_children_nav">7.4.5  与后台结合</li>
+						<li>7.5  管理cookie的插件——cookie</li>
+						<li class="chapter_children_nav">7.5.1  介绍</li>
+						<li class="chapter_children_nav">7.5.2  下载地址</li>
+						<li class="chapter_children_nav">7.5.3  快速上手</li>
+						<li class="chapter_children_nav">7.5.4  API</li>
+						<li>7.6  编写jQuery插件</li>
+						<li class="chapter_children_nav">7.6.1  插件的种类</li>
+						<li class="chapter_children_nav">7.6.2  插件的基本要点</li>
+						<li class="chapter_children_nav">7.6.3  插件中的闭包</li>
+						<li class="chapter_children_nav">7.6.4  jQuery插件的机制</li>
+						<li class="chapter_children_nav">7.6.5  编写jQuery插件</li>
+						<li>7.7  小结</li>
+					</ul>
+					<div class="tips">
+						<h5>本章主要内容：</h5>
+						<p>
+						第7章的重点是插件。jQuery有着非常丰富而强大的插件。在这一章里，首先是对几个常用、实用的插件进行详细讲解，比如表单验证插件（Validation Plugin）, 表单插件（Form Plugin）, 动态绑定事件插件（livequery Plugin）,Cookie Plugin,排序(UI sortable)。最后详细介绍了如何编写jQuery插件和插件的注意事项。本章是学习jQuery的插件应用和编写的基础。
+						</p>
+					</div>
+				</div>
+				<div class="chapter naveight" id="naveight">
+					<h4>第八章  用jQuery打造个性网站</h4>
+					<ul>
+						<li>8.1  案例背景介绍</li>
+						<li>8.2  网站材料</li>
+						<li>8.3  网站结构</li>
+						<li class="chapter_children_nav">8.3.1  文件结构</li>
+						<li class="chapter_children_nav">8.3.2  网页结构</li>
+						<li class="chapter_children_nav">8.3.3  界面设计</li>
+						<li>8.4  网站的(X)HTML</li>
+						<li>8.5  网站样式(CSS)</li>
+						<li class="chapter_children_nav">8.5.1  把CSS文件分门别类</li>
+						<li class="chapter_children_nav">8.5.2  编写CSS</li>
+						<li>8.6  网站脚本(jQuery)</li>
+						<li class="chapter_children_nav">8.6.1  准备工作</li>
+						<li class="chapter_children_nav">8.6.2  首页(index.html)上的功能</li>
+						<li class="chapter_children_nav">8.6.3  详细页(detail.html)上的功能</li>
+						<li>8.7  小结</li>
+					</ul>
+					<div class="tips">
+						<h5>本章主要内容：</h5>
+						<p>
+						第8章是本书的最后一章。本章将前7章讲解的知识点和效果进行整合，然后打造出一个非常有个性的网站，并从案例研究、网站材料、网站结构、网站样式和网站脚本等方面指导读者参与到项目建设来，而不是仅仅是简单的编写代码。
+						</p>
+					</div>
+				</div>
+				<div class="chapter navnine" id="navnine">
+					<h4>附录</h4>
+					<ul>
+						<li>附录A-关于$(document).ready()</li>
+						<li>附录B-Firebug</li>
+						<li>附录C-Ajax的XMLHttpRequest对象的属性和方法</li>
+						<li>附录D-jQuery $.ajax()参数详解</li>
+						<li>附录E-jQuery加载并解析XML</li>
+						<li>附录F-第七章的插件API</li>
+						<li>附录G-jQuery速查表</li>
+					</ul>
+					<div class="tips">
+						<h5>本章主要内容：</h5>
+						<p>
+						主要是一些概念和API的介绍。
+						</p>
+					</div>
+				</div>
+			</div>
+        </div>
+		<h2 id="code">实例下载:</h2>
+		<p>下载内容中包含本书所有示例代码。</p>
+		<p>下载链接：<a href="source.rar" class="down">本站下载</a><a href="http://www.ptpress.com.cn/Resources.aspx" class="down">邮电出版社下载</a></p>
+		<h2 id="sale">在线购买:</h2>
+		<p>
+			<script type="text/javascript" > <!--
+				dd_ad_output="html";
+				dd_ad_width=150;
+				dd_ad_height=240;
+				dd_ad_client="P-272383";
+				dd_ad_format=20;
+				dd_ad_id=0;
+				dd_product_id=20605214;
+				dd_display_style=0;
+				dd_text_url="";
+				dd_color_text="";
+				dd_color_bg="";
+				dd_open_target="";
+				dd_border="0";
+				dd_color_link="";
+			//--></script> 
+			<script type="text/javascript" src="http://union.dangdang.com/union/script/dd_ads.js" ></script> 
+			<iframe src="http://www.amazon.cn/mn/assocLinkApp?lt1=_blank&action=asso_product&prodid=bkbk957122&source=shawphy-23&price=all&img=imgsm&border=n&bg1=ffffff&fc1=000000&lc1=0000ff" 
+					width="150" height="240" scrolling="no" marginwidth="0" marginheight="0" frameborder="0"></iframe>
+		</p>
+		<h2 id="feedback">读者反馈:</h2>
+		<p>十分欢迎来自读者宝贵的建议。这些建议可以是您感兴趣的章节，或者没有介绍详细而又十分需要的知识。来自读者第一手的建议，是本书继续改进的最好动力。</p>
+		<p>反馈地址：<a href="http://cssrain.cn/LoadMod.asp?plugins=GuestBookForPJBlog#MsgContent" class="down">给作者留言(推荐)</a><a href="http://www.cssrain.cn/demo/1/mail.html" class="down">给作者发送Email</a></p>
+		<p>技术支持：<a href="http://www.cssrain.cn" class="down">CssRain</a><a href="http://www.shawphy.com" class="down">Shawphy</a></p>
+		<h2 id="error">勘误:</h2>
+		<p>暂无</p>
+		<p>Copyright &copy; CssRain.cn , Shawphy.com , WeiRan</p>
+	</div>
+
+	<div id="goheader"><a href="#">回到顶部</a></div>
+
+</body>
+</html>

@@ -69,14 +69,14 @@ for (var y = 1; y < h-1; y += 1) { for (var x = 1; x < w-1; x += 1) { for (var c
 
 我这里只写了个3阶的卷积矩阵。如果觉得不够high还可以自己实现一个5阶的。  
 gimp自带卷积矩阵的滤镜，photoshop里我没找到。  
-关于gimp的卷积矩阵滤镜可以参考： <http://docs.gimp.org/en/plug-in-convmatrix.html>
+关于gimp的卷积矩阵滤镜可以参考： [GIMP 文档][2]
 
-我写的更多效果直接查看： <http://shawphy.github.com/share/2011/matrix.html>
+我写的更多效果直接查看： [卷积矩阵演示](../../share/2011/matrix.html)
 
 关于 canvas 的资料可以查看 <https://developer.mozilla.org/cn/Canvas_tutorial>
 
- [1]: http://docs.gimp.org/en/images/filters/examples/convolution-calculate.png
- [2]: http://docs.gimp.org/en/plug-in-convmatrix.html "点击查看原文地址"
- [3]: http://shawphy.github.com/share/2011/image.png
- [4]: http://shawphy.github.com/share/2011/image-emboss.png
- [5]: http://shawphy.github.com/share/2011/image-inverse.png
+ [1]: https://docs.gimp.org/3.0/en/images/filters/examples/convolution-calculate.png
+ [2]: https://docs.gimp.org/3.0/en/gimp-filter-convolution-matrix.html "点击查看原文地址"
+ [3]: ../../share/2011/image.png
+ [4]: ../../share/2011/image-emboss.png
+ [5]: ../../share/2011/image-inverse.png

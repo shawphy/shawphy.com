@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8"/>
+	<title>multiple class test</title>
+</head>
+<body>
+	<div class="good list Card">multiple class test</div>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.4.2/jquery.min.js"></script>
+	<script type="text/javascript">
+		document.write("Testing $(\".good\").filter(\".list\").filter(\".Card\")");
+		document.write("<br/>");
+		var t=+new Date;
+		for (var i=0;i<5000 ;i++ )
+		{
+			$(".good").filter(".list").filter(".Card")
+		}
+		document.write(+new Date-t);
+		document.write("<br/>");
+		document.write("Testing $(\"[class='good list Card']\")");
+		document.write("<br/>");
+		t=+new Date;
+		for (var i=0;i<5000 ;i++ )
+		{
+			$("[class='good list Card']")
+		}
+		document.write(+new Date-t);
+		document.write("<br/>");
+		document.write("Testing $(\".good.list.Card\")");
+		document.write("<br/>");
+		t=+new Date;
+		for (var i=0;i<5000 ;i++ )
+		{
+			$(".good.list.Card")
+		}
+		document.write(+new Date-t);
+	</script>
+</body>
+</html>

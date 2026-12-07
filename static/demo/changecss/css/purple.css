@@ -1,0 +1,18 @@
+@charset "utf-8";
+
+/*-------------------------------------
+Purple Style
+
+version:	1.0
+author:		Shawphy
+email:		shawphy@gmail.com
+website:	http://shawphy.com/
+-------------------------------------*/
+
+/* =Test
+-------------------------------------*/
+#header{background: rgb(128,100,162);}
+#wrapper{background:}
+#sidebar{background:  rgb(178,161,199)}
+#content{background: rgb(229,224,236)}
+#footer{background: rgb(204,192,218)}

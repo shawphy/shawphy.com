@@ -13,8 +13,6 @@ tags:
   - layout
 
 ---
-[<img loading="lazy" src="http://shawphy.com/wp-content/uploads/2008/07/layout.gif" alt="" style="border:none;clear:both;margin-right:20px;" title="有趣的布局，点击查看html" class="alignleft size-thumbnail wp-image-64" height="283" width="283" />][1]  
-　  
 尝试一下，不用定位，只用浮动，就把这个排版排出来看看。
 
 不要被她迷惑了，其实没你想的那么难
