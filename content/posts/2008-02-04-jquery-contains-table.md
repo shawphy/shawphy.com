@@ -137,17 +137,17 @@ categories:
 </div>
 
 `</p>
-<pre><script type="text/javascript"><br />
-$(function(){<br />
-$("#courses_sel&#101;ct sel&#101;ct").change(function  () {<br />
-if($(this).val()=="全部"){<br />
-$("#more_courses tbody tr").show();<br />
-}else{<br />
-$("#more_courses tbody tr").hide().filter(":contains("+$(this).val()+")").show();<br />
-}<br />
-});<br />
-});<br />
-</script><br />
+<pre><code>&lt;script type="text/javascript"&gt;
+$(function(){
+$("#courses_sel&#101;ct sel&#101;ct").change(function  () {
+if($(this).val()=="全部"){
+$("#more_courses tbody tr").show();
+}else{
+$("#more_courses tbody tr").hide().filter(":contains("+$(this).val()+")").show();
+}
+});
+});
+&lt;/script&gt;</code></pre>
 <p>&nbsp;</p><br />
 <div id="more_courses"><br />
 <div id="courses_sel&#101;ct"><dl><dt>开课日期</dt><dd><sel&#101;ct size="6"><br />

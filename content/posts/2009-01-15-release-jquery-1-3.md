@@ -83,7 +83,7 @@ toggleClass( &#8220;className&#8221;, state ) &#8211; 增加了一个布朗值�
 is() 也支持更复杂的选择器了。  
 **操作文档：**  
 HTML Injection重写了  
-$(&#8220;<script/>&#8221;) 就自动转化为 $(document.createElement(&#8220;script&#8221;))  
+$(&#8220;&lt;script/&gt;&#8221;) 就自动转化为 $(document.createElement(&#8220;script&#8221;))\
 **css：**  
 offset()重写了  
 **事件：**  

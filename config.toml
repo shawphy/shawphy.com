@@ -1,13 +1,12 @@
-baseURL = "https://shawphy-com.pages.dev/"
-languageCode = "zh-cn"
+baseURL = "https://shawphy.com/"
+locale = "zh-CN"
 title = "走走停停看看"
-theme = "mini"
+theme = "ananke"
 defaultContentLanguage = "zh"
+copyright = '© Copyright 2008 - 2021 Shawphy'
 
 hasCJKLanguage = true
-googleAnalytics = "UA-2844055-2"
-disqusShortname = "shawphy"
-uglyurls = true
+uglyURLs = true
 
 [frontmatter]
 date = [":filename", ":default", ":fileModTime"]
@@ -16,18 +15,12 @@ date = [":filename", ":default", ":fileModTime"]
 posts = "/:year/:month/:slug"
 
 [markup.highlight]
-guessSyntax = "true"
+guessSyntax = true
 style = "monokailight"
 
-[social]
-github = "https://github.com/shawphy"
-twitter = "https://twitter.com/shawphy"
+[markup.goldmark.renderer]
+unsafe = true
 
 [params]
 author = "Shawphy"
-bio = "前端后端杂七杂八的内容"
 description = "前端后端杂七杂八的内容"
-enableRSS = true
-enableComments = true
-enableGoogleAnalytics = true
-copyright = '© Copyright 2008 - 2021 Shawphy'
