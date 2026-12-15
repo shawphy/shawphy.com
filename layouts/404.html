@@ -1,0 +1,19 @@
+{{ define "header" }}{{ partial "masthead.html" . }}{{ end }}
+{{ define "title" }}页面未找到 | {{ site.Title }}{{ end }}
+{{ define "head" }}
+  {{ partial "head-additions.html" . }}
+  {{/* GitHub Pages serves this document for a trailing slash after an article filename. */}}
+  <script>
+    const url = new URL(location.href);
+    if (/\/\d{4}\/\d{2}\/[^/]+\.html\/$/.test(url.pathname)) {
+      url.pathname = url.pathname.slice(0, -1);
+      location.replace(url.href);
+    }
+  </script>
+{{ end }}
+{{ define "main" }}
+  <div class="site-width">
+    <h1 class="index-heading">页面未找到</h1>
+    <a href="{{ "" | relURL }}">返回文章列表</a>
+  </div>
+{{ end }}

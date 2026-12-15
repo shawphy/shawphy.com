@@ -1,0 +1,4 @@
+{{ define "header" }}{{ partial "masthead.html" . }}{{ end }}
+{{ define "main" }}
+  {{ partial "post-index.html" (dict "page" . "posts" .RegularPages) }}
+{{ end }}

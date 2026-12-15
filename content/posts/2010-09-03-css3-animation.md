@@ -74,7 +74,7 @@ $(&#8220;#slides&#8221;).css({&#8220;margin-top&#8221;:(1080*(1-page))});
 </coolcode>  
 这段代码的作用就是通过地址栏的hash，来改变幻灯片的页数。  
 你可以尝试访问这个页面，注意地址最后的hash部分：  
-<http://shawphy.github.com/share/2010/presentation.html#slide-2>  
+<https://shawphy.github.io/share/2010/presentation.html#slide-2>\
 这个地址会直接把你带到第2页。
 
 可以看到，代码中仅仅是设置了元素CSS的margin-top值，本身并没有动画  
@@ -96,7 +96,7 @@ $(&#8220;#slides&#8221;).css({&#8220;margin-top&#8221;:(1080*(1-page))});
 [你需要知道的CSS3 动画技术][5]
 
  [1]: http://shawphy.com/2010/09/no-ppt-html5-rocks.html
- [2]: http://shawphy.github.com/share/2010/presentation.html
+ [2]: https://shawphy.github.io/share/2010/presentation.html
  [3]: http://shawphy.com/2010/09/no-css-reset.html
  [4]: http://plugins.jquery.com/project/color
  [5]: http://www.qianduan.net/what-you-need-to-know-about-behavioral-css.html

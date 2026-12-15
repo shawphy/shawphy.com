@@ -1,0 +1,19 @@
+{{- /* WordPress CoolCode examples contain literal HTML. Fence them before
+       Markdown can turn the examples into live elements or parse array indexes as links. */ -}}
+{{- if not (strings.Contains .RawContent "<coolcode") -}}
+  {{- .Content -}}
+{{- else -}}
+  {{- $source := .RawContent -}}
+  {{- range findRESubmatch `(?s)<coolcode(?: lang="(\w+)")?[^>]*>(.*?)</coolcode>` $source -}}
+    {{- $lang := lower (index . 1) | default "text" -}}
+    {{- $code := index . 2 | htmlUnescape | replaceRE `<br\s*/?>` "\n" -}}
+    {{- $code = $code | replaceRE `\\([*_])` "$1" | replaceRE `[“”″]` `"` | replaceRE `[‘’′]` "'" -}}
+    {{- $code = strings.TrimSpace $code -}}
+    {{- $block := "" -}}
+    {{- if $code -}}
+      {{- $block = printf "\n\n~~~%s\n%s\n~~~\n\n" $lang $code -}}
+    {{- end -}}
+    {{- $source = replace $source (index . 0) $block -}}
+  {{- end -}}
+  {{- .RenderString (dict "display" "block") $source -}}
+{{- end -}}

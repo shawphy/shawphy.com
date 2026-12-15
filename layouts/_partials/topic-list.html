@@ -1,0 +1,18 @@
+<ul class="topic-list">
+  {{ if .sidebar }}
+    <li>
+      <a href="{{ "" | relURL }}"{{ if or .current.IsHome .current.IsSection }} aria-current="page"{{ end }}>
+        <span>全部文章</span>
+        <span class="topic-count">{{ len (where site.RegularPages "Section" "posts") }}</span>
+      </a>
+    </li>
+  {{ end }}
+  {{ range .terms }}
+    <li>
+      <a href="{{ .Page.RelPermalink }}"{{ if eq .Page.RelPermalink $.current.RelPermalink }} aria-current="page"{{ end }}>
+        <span>{{ .Page.LinkTitle }}</span>
+        <span class="topic-count">{{ .Count }}</span>
+      </a>
+    </li>
+  {{ end }}
+</ul>

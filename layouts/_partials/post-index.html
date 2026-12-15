@@ -1,0 +1,40 @@
+{{ $page := .page }}
+{{ $years := .posts.GroupByDate "2006" }}
+<div class="site-width post-index">
+  {{ if eq $page.Kind "term" }}
+    <h1 class="index-heading">{{ $page.LinkTitle }} <span>{{ len .posts }} 篇</span></h1>
+  {{ else if not $page.IsHome }}
+    <h1 class="clip">全部文章</h1>
+  {{ end }}
+  <aside class="index-aside">
+    {{ with site.GetPage "/categories" }}
+      <nav class="topic-sidebar" aria-label="文章分类">
+        <h2><a href="{{ .RelPermalink }}">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path fill="currentColor" d="M0 1h7v1h2v1h9v3H3v2H2v4H0zM4 7h16v3h-1v3h-1v2H2v-3h1V9h1z"/></svg>文章分类
+        </a></h2>
+        {{ partial "topic-list.html" (dict "terms" .Data.Terms.ByCount "current" $page "sidebar" true) }}
+      </nav>
+    {{ end }}
+    {{ if gt (len $years) 1 }}
+      <nav class="year-links" aria-label="按年份浏览">
+        <h2><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 2h3V0h2v2h6V0h2v2h3v15H1zm2 5v8h12V7zm2 2h3v2H5zm5 0h3v2h-3z"/></svg>按年份浏览</h2>
+        {{ range $years }}<a href="#year-{{ .Key }}">{{ .Key }}</a>{{ end }}
+      </nav>
+    {{ end }}
+  </aside>
+  <div class="index-articles" role="region" aria-label="文章列表">
+    {{ range $years }}
+      <section class="year-group" id="year-{{ .Key }}">
+        <h2>{{ .Key }}</h2>
+        <ul class="post-list">
+          {{ range .Pages }}
+            <li>
+              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+              <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+            </li>
+          {{ end }}
+        </ul>
+      </section>
+    {{ end }}
+  </div>
+</div>

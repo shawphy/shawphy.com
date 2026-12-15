@@ -40,7 +40,7 @@ Chrome下动画效果比较好，Firefox下有点卡。（其实是非常卡！�
 当然，我自认为应该比那个好看一点吧，呵呵。  
 <ins datetime="2010-08-31T16:34:44+00:00">(后来我想想，这个风格应该是潜意识中受到了Flex的影响吧)</ins>
 
- [1]: http://shawphy.github.com/share/2010/presentation.html
+ [1]: https://shawphy.github.io/share/2010/presentation.html
  [2]: http://lifesinger.github.com/share/2010/behind-a-gist.html
  [3]: http://slides.html5rocks.com/
  [4]: http://html5rocks.googlecode.com/

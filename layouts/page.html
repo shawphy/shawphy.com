@@ -1,0 +1,29 @@
+{{ define "header" }}{{ partial "masthead.html" . }}{{ end }}
+{{ define "title" }}{{ .Title }} | {{ site.Title }}{{ end }}
+{{ define "main" }}
+  <article class="site-width post">
+    <header>
+      <h1>{{ .Title }}</h1>
+      <div class="post-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        <span>{{ .Params.author | default site.Params.author }}</span>
+        {{ range .GetTerms "categories" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+      </div>
+    </header>
+    {{ with partial "func/GetFeaturedImage.html" . }}
+      <img src="{{ . }}" alt="">
+    {{ end }}
+    <div class="article-body">{{ partial "article-content.html" . }}</div>
+    {{ with .GetTerms "tags" }}
+      <nav class="post-meta" aria-label="标签">
+        {{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
+      </nav>
+    {{ end }}
+    {{ with site.RegularPages.Related . | first 5 }}
+      <aside class="related">
+        <h2>相关文章</h2>
+        {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+      </aside>
+    {{ end }}
+  </article>
+{{ end }}

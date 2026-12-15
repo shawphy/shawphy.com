@@ -17,12 +17,14 @@ HTML 5中的 canvas 元素是相当强大的，利用他的 getImageData 方法�
 
 [![卷积矩阵的运算][1]][2]
 
-比如上图中的42是这么来的: 
+比如上图中的42是这么来的
 
- `&nbsp; (40*0)+(42*1)+(46*0)<br />
- + (46*0)+(50*0)+(55*0)<br />
- + (52*0)+(56*0)+(58*0)<br />
- = 42`
+~~~text
+  (40*0) + (42*1) + (46*0)
++ (46*0) + (50*0) + (55*0)
++ (52*0) + (56*0) + (58*0)
+= 42
+~~~
 
 这就是卷积了。然后，所谓的对图像的卷积操作，就是指对图像上的每一点的像素值，用这个矩阵进行运算，得到一个新的值。
 
@@ -53,19 +55,35 @@ g h i
 则传入第二个的参数应为 [a,b,c,d,e,f,g,h,i]  
 第三个参数是除数因子。  
 第四个参数就是偏移量。  
-<coolcode lang="javascript">  
-// 计算卷积矩阵的函数  
-function ConvolutionMatrix(input, matrix, divisor, offset){  
-// 创建一个输出的 imageData 对象  
-var output = document.createElement(&#8220;canvas&#8221;)  
-.getContext(&#8216;2d&#8217;).createImageData(input);
 
-var w = input.width, h = input.height;  
-var iD = input.data, oD = output.data;  
-var m = matrix;
+~~~javascript
+// 计算卷积矩阵的函数
+function ConvolutionMatrix(input, matrix, divisor, offset){
+	// 创建一个输出的 imageData 对象
+	var output = document.createElement("canvas")
+						 .getContext('2d').createImageData(input);
 
-// 对除了边缘的点之外的内部点的 RGB 进行操作，透明度在最后都设为 255  
-for (var y = 1; y < h-1; y += 1) { for (var x = 1; x < w-1; x += 1) { for (var c = 0; c < 3; c += 1) { var i = (y\*w + x)\*4 + c; oD[i] = offset +(m[0]\*iD[i-w\*4-4] + m[1]\*iD[i-w\*4] + m[2]\*iD[i-w\*4+4] + m[3]\*iD[i-4] + m[4]\*iD[i] + m[5]\*iD[i+4] + m[6]\*iD[i+w\*4-4] + m[7]\*iD[i+w\*4] + m[8]\*iD[i+w\*4+4]) / divisor; } oD[(y\*w + x)*4 + 3] = 255; // 设置透明度 } } return output; } </coolcode>
+	var w = input.width, h = input.height;
+	var iD = input.data, oD = output.data;
+	var m = matrix;
+
+	// 对除了边缘的点之外的内部点的 RGB 进行操作，透明度在最后都设为 255
+	for (var y = 1; y < h-1; y += 1) {
+		for (var x = 1; x < w-1; x += 1) {
+			for (var c = 0; c < 3; c += 1) {
+				var i = (y*w + x)*4 + c;
+				oD[i] = offset
+					+(m[0]*iD[i-w*4-4] + m[1]*iD[i-w*4] + m[2]*iD[i-w*4+4]
+					+ m[3]*iD[i-4]     + m[4]*iD[i]     + m[5]*iD[i+4]
+					+ m[6]*iD[i+w*4-4] + m[7]*iD[i+w*4] + m[8]*iD[i+w*4+4])
+					/ divisor;
+			}
+			oD[(y*w + x)*4 + 3] = 255; // 设置透明度
+		}
+	}
+	return output;
+}
+~~~
 
 我这里只写了个3阶的卷积矩阵。如果觉得不够high还可以自己实现一个5阶的。  
 gimp自带卷积矩阵的滤镜，photoshop里我没找到。  

@@ -1,0 +1,10 @@
+{{ $code := transform.HighlightCodeBlock . }}
+<div class="code-block">
+  <div class="code-bar">
+    <span>{{ .Type | default "text" }}</span>
+    <button class="code-copy" type="button" hidden aria-label="复制代码">
+      <span class="code-copy-label" aria-hidden="true">Copy</span>
+    </button>
+  </div>
+  {{ $code.Wrapped }}
+</div>

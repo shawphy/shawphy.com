@@ -1,0 +1,8 @@
+{{ define "header" }}{{ partial "masthead.html" . }}{{ end }}
+{{ define "title" }}{{ if eq .Data.Plural "categories" }}分类{{ else }}标签{{ end }} | {{ site.Title }}{{ end }}
+{{ define "main" }}
+  <div class="site-width topic-directory">
+    <h1 class="index-heading">{{ if eq .Data.Plural "categories" }}文章分类{{ else }}标签{{ end }} <span>{{ len .Pages }} 个</span></h1>
+    {{ partial "topic-list.html" (dict "terms" .Data.Terms.ByCount "current" .) }}
+  </div>
+{{ end }}

@@ -43,7 +43,11 @@ $(window.frames["iframe1"].document).find("input[type=&#8217;radio&#8217;]").att
 2.在IFRAME中操作 选中父窗口中的所有单选钮  
 $(window.parent.document).find("input[type=&#8217;radio&#8217;]").attr("checked","true");
 
-iframe框架的：<iframe src="test.html" id="iframe1" width="700" height="300" frameborder="0" scrolling="auto"></iframe>
+iframe框架的：
+
+~~~html
+<iframe src="test.html" id="iframe1" width="700" height="300" frameborder="0" scrolling="auto"></iframe>
+~~~
 
 IE7中测试通过 回去你自己试试吧
 

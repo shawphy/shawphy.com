@@ -29,6 +29,6 @@ delay(duration, [queueName])
 介绍完啦，非常简单把？如果有兴趣，可以看看[jQuery.delay()文档][2]，以及[jQuery中queue和dequeue的用法][3]，或者看看[如何自己写个控制队列][4]来了解基本原理。
 
  [1]: http://shawphy.com/2008/07/enabling-settimout-within-chained-functions-in-jquery.html
- [2]: http://shawphy.github.com/jquery-api/#delay
+ [2]: https://shawphy.github.io/jquery-api/#delay
  [3]: http://shawphy.com/2009/04/how-to-use-queue-and-dequeue.html
  [4]: http://shawphy.com/2009/04/my-queue.html

@@ -1,0 +1,8 @@
+<script>
+  try {
+    if (localStorage.getItem("shawphy-theme") === "day") document.documentElement.dataset.theme = "day";
+  } catch {}
+</script>
+{{ with resources.Get "blog.js" | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" defer></script>
+{{ end }}

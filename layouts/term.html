@@ -1,0 +1,5 @@
+{{ define "header" }}{{ partial "masthead.html" . }}{{ end }}
+{{ define "title" }}{{ .LinkTitle }} | {{ site.Title }}{{ end }}
+{{ define "main" }}
+  {{ partial "post-index.html" (dict "page" . "posts" .RegularPages) }}
+{{ end }}

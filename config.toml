@@ -7,6 +7,7 @@ copyright = '© 2008–2021 Shawphy'
 
 hasCJKLanguage = true
 uglyURLs = true
+titleCaseStyle = "none"
 
 [frontmatter]
 date = [":filename", ":default", ":fileModTime"]
@@ -16,7 +17,7 @@ posts = "/:year/:month/:slug"
 
 [markup.highlight]
 guessSyntax = true
-style = "monokailight"
+noClasses = false
 
 [markup.goldmark.renderer]
 unsafe = true
@@ -24,3 +25,7 @@ unsafe = true
 [params]
 author = "Shawphy"
 description = "前端后端杂七杂八的内容"
+body_classes = "blog"
+
+[params.ananke]
+custom_css = ["blog.css"]

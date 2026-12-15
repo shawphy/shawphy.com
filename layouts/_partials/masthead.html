@@ -1,0 +1,50 @@
+<header id="top" class="masthead{{ if .IsHome }} skyline{{ end }}">
+  {{ if .IsHome }}
+    <div class="studio">
+      <img class="landscape evening" src="{{ "images/desk-night.png" | relURL }}" width="980" height="308" alt="" fetchpriority="high">
+      <img class="landscape daylight" src="{{ "images/desk-day.png" | relURL }}" width="980" height="308" alt="">
+      <i class="spark"></i><i class="spark"></i><i class="spark"></i>
+      <i class="caret"></i>
+      <button class="monitor" type="button" hidden title="运行 hello.js" aria-label="运行 hello.js">
+        <span aria-hidden="true">&gt; node hello.js</span>
+        <output aria-live="polite"></output>
+        <img src="{{ "images/cat.svg" | relURL }}" alt="">
+      </button>
+    </div>
+  {{ end }}
+  <div class="site-width toolbar">
+    <a class="site-name" href="{{ "" | relURL }}" aria-label="{{ site.Title }} 首页">
+      <img src="{{ "images/cat.svg" | relURL }}" width="36" height="32" alt="">Shawphy
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="{{ "" | relURL }}"{{ if or .IsHome .IsSection .IsPage }} aria-current="location"{{ end }}>文章</a>
+      {{ with site.GetPage "/categories" }}
+        <a href="{{ .RelPermalink }}"{{ if eq $.Data.Plural "categories" }} aria-current="location"{{ end }}>分类</a>
+      {{ end }}
+      {{ with site.Home.OutputFormats.Get "RSS" }}
+        <a href="{{ .RelPermalink }}" aria-label="RSS 订阅">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="16" r="1.9" fill="currentColor" stroke="none"/><path d="M3 9a8 8 0 0 1 8 8M3 3a14 14 0 0 1 14 14"/></svg><span>RSS</span>
+        </a>
+      {{ end }}
+    </nav>
+    <div class="tools" hidden>
+      <button type="button" id="show-search" aria-haspopup="dialog" aria-label="搜索文章" title="搜索文章 (/)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg>
+      </button>
+      <button type="button" id="switch-theme" aria-label="切换明暗主题">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5"/>
+          <path d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18m12-12 1.8-1.8"/>
+        </svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.9A9.2 9.2 0 0 1 9.1 3.3a9.2 9.2 0 1 0 11.6 11.6Z"/></svg>
+      </button>
+    </div>
+  </div>
+  {{ if .IsHome }}
+    <div class="site-width intro">
+      <h1><img src="{{ "images/title.svg" | relURL }}" width="424" height="64" alt="{{ site.Title }}"></h1>
+      <p><span aria-hidden="true">//</span> {{ site.Params.description }}</p>
+    </div>
+  {{ end }}
+</header>
+{{ partialCached "search.html" site.Home }}
