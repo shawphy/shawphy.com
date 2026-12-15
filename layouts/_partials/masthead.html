@@ -5,16 +5,17 @@
       <img class="landscape daylight" src="{{ "images/desk-day.png" | relURL }}" width="980" height="308" alt="">
       <i class="spark"></i><i class="spark"></i><i class="spark"></i>
       <i class="caret"></i>
+      {{ partial "desk-shiba.html" . }}
       <button class="monitor" type="button" hidden title="运行 hello.js" aria-label="运行 hello.js">
         <span aria-hidden="true">&gt; bun hello.js</span>
         <output aria-live="polite"></output>
-        <img src="{{ "images/cat.svg" | relURL }}" alt="">
+        <img src="{{ "images/shiba.svg" | relURL }}" alt="">
       </button>
     </div>
   {{ end }}
   <div class="site-width toolbar">
     <a class="site-name" href="{{ "" | relURL }}" aria-label="{{ site.Title }} 首页">
-      <img src="{{ "images/cat.svg" | relURL }}" width="36" height="32" alt="">Shawphy
+      <img src="{{ "images/shiba.svg" | relURL }}" width="36" height="32" alt="">Shawphy
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="{{ "" | relURL }}"{{ if or .IsHome .IsSection .IsPage }} aria-current="location"{{ end }}>文章</a>

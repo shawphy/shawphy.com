@@ -64,6 +64,15 @@
   z-index: -1;
 }
 .landscape { position: absolute; width: 100%; height: 100%; image-rendering: pixelated; }
+/* Keep the puppy on the desk in the illustration's 980 × 308 pixel grid. */
+.desk-shiba {
+  position: absolute;
+  left: calc(730 * var(--unit));
+  bottom: calc(20 * var(--unit));
+  width: calc(76 * var(--unit));
+}
+.desk-shiba .awake, [data-theme="day"] .desk-shiba .asleep { display: none; }
+[data-theme="day"] .desk-shiba .awake { display: initial; }
 .daylight { opacity: 0; transition: opacity .35s; }
 [data-theme="day"] .daylight { opacity: 1; }
 .studio i { position: absolute; }
@@ -339,7 +348,7 @@ html:has(.search[open]) { overflow: hidden; }
 }
 @media (max-width: 680px) {
   .site-width { width: 90%; }
-  .skyline { --unit: clamp(1.1px, .3vw, 1.3px); height: calc(308 * var(--unit)); }
+  .skyline { --unit: clamp(.96px, .3vw, 1.3px); height: calc(308 * var(--unit)); }
   .studio { left: 47%; transform: translateX(-65%); }
   .toolbar { height: 3.6rem; }
   .site-name { font-size: 1.12rem; gap: .42rem; }
