@@ -25,5 +25,6 @@
         {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
       </aside>
     {{ end }}
+    {{ partial "comments.html" . }}
   </article>
 {{ end }}

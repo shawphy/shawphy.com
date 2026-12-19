@@ -29,3 +29,10 @@ body_classes = "blog"
 
 [params.ananke]
 custom_css = ["blog.css"]
+
+[params.giscus]
+repo = "shawphy/shawphy.com"
+repoId = "MDEwOlJlcG9zaXRvcnkzOTczMzQwMTM="
+category = "Announcements"
+categoryId = "DIC_kwDOF67V_c4DN4Ts"
+lang = "zh-CN"

@@ -1,0 +1,15 @@
+name = "shawphy-podcast"
+main = "index.js"
+compatibility_date = "2026-12-19"
+workers_dev = true
+
+routes = [
+  { pattern = "shawphy.com/podcast/bbc.php", zone_name = "shawphy.com" },
+  { pattern = "shawphy.com/podcast/voa.php", zone_name = "shawphy.com" },
+  { pattern = "shawphy.com/podcast/npr.php", zone_name = "shawphy.com" },
+  { pattern = "shawphy.com/podcast/90sotv.php", zone_name = "shawphy.com" },
+  { pattern = "www.shawphy.com/podcast/bbc.php", zone_name = "shawphy.com" },
+  { pattern = "www.shawphy.com/podcast/voa.php", zone_name = "shawphy.com" },
+  { pattern = "www.shawphy.com/podcast/npr.php", zone_name = "shawphy.com" },
+  { pattern = "www.shawphy.com/podcast/90sotv.php", zone_name = "shawphy.com" }
+]

@@ -1,0 +1,27 @@
+{{- $depth := .depth | default 0 -}}
+{{- $next := cond (lt $depth 3) (add $depth 1) 3 -}}
+<ol class="comment-list{{ if gt $depth 0 }} comment-replies{{ end }}">
+  {{- range .items -}}
+    <li class="comment-item{{ if .isAuthor }} is-author{{ end }}" id="comment-{{ .id }}">
+      <header class="comment-head">
+        {{- if .url -}}
+          <a class="comment-author" href="{{ .url }}" target="_blank" rel="nofollow ugc noopener noreferrer">{{ .author }}</a>
+        {{- else -}}
+          <span class="comment-author">{{ .author }}</span>
+        {{- end -}}
+        {{- if .isAuthor }}<span class="comment-badge">博主</span>{{ end -}}
+        <time class="comment-date" datetime="{{ .date }}">{{ .date }}</time>
+      </header>
+      <div class="comment-body">
+        {{- range split .content "\n\n" -}}
+          {{- with strings.TrimSpace . -}}
+            <p>{{ . }}</p>
+          {{- end -}}
+        {{- end -}}
+      </div>
+      {{- with .replies -}}
+        {{ partial "comment-thread.html" (dict "items" . "depth" $next) }}
+      {{- end -}}
+    </li>
+  {{- end -}}
+</ol>

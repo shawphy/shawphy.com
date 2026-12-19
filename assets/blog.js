@@ -11,13 +11,45 @@
     theme.title = label;
     theme.setAttribute("aria-label", label);
   };
+  const giscusTheme = () => (root.dataset.theme === "day" ? "light" : "transparent_dark");
+  const syncGiscusTheme = () => {
+    const frame = document.querySelector("iframe.giscus-frame");
+    if (!frame) return;
+    frame.contentWindow?.postMessage(
+      { giscus: { setConfig: { theme: giscusTheme() } } },
+      "https://giscus.app"
+    );
+  };
   theme.addEventListener("click", () => {
     root.dataset.theme = root.dataset.theme === "day" ? "night" : "day";
     try { localStorage.setItem("shawphy-theme", root.dataset.theme); } catch {}
     labelTheme();
+    syncGiscusTheme();
   });
   labelTheme();
   document.querySelector(".tools").hidden = false;
+
+  const giscusMount = document.querySelector(".giscus-mount");
+  if (giscusMount) {
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    script.dataset.repo = giscusMount.dataset.repo;
+    script.dataset.repoId = giscusMount.dataset.repoId;
+    script.dataset.category = giscusMount.dataset.category;
+    script.dataset.categoryId = giscusMount.dataset.categoryId;
+    script.dataset.mapping = "specific";
+    script.dataset.term = giscusMount.dataset.term;
+    script.dataset.strict = "1";
+    script.dataset.reactionsEnabled = "1";
+    script.dataset.emitMetadata = "0";
+    script.dataset.inputPosition = "top";
+    script.dataset.theme = giscusTheme();
+    script.dataset.lang = giscusMount.dataset.lang || "zh-CN";
+    script.dataset.loading = "lazy";
+    giscusMount.append(script);
+  }
 
   // A tiny runnable example on the desktop in the illustration.
   const monitor = document.querySelector(".monitor");

@@ -1,0 +1,37 @@
+{{- if eq .Section "posts" -}}
+  {{- $key := "" -}}
+  {{- with .File -}}{{- $key = .ContentBaseName -}}{{- end -}}
+  {{- $legacy := cond (ne $key "") (index hugo.Data.comments $key) nil -}}
+  {{- $basePath := strings.TrimRight "/" (urls.Parse site.BaseURL).Path -}}
+  {{- $term := strings.TrimPrefix $basePath .RelPermalink -}}
+
+  <section class="comments" id="comments" aria-label="评论">
+    {{- with $legacy -}}
+      <div class="legacy-comments">
+        <div class="comments-heading">
+          <h2>历史评论 <span>{{ .count }}</span></h2>
+          <p class="comments-note">归档自旧版 WordPress 博客的读者留言</p>
+        </div>
+        {{ partial "comment-thread.html" (dict "items" .items "depth" 0) }}
+      </div>
+    {{- end -}}
+
+    {{- with site.Params.giscus -}}
+      <div class="giscus-section">
+        <div class="comments-heading">
+          <h2>{{ if $legacy }}发表新评论{{ else }}评论{{ end }}</h2>
+          <p class="comments-note">使用 GitHub 账号登录参与讨论（同步至仓库 Discussions）</p>
+        </div>
+        <div
+          class="giscus-mount"
+          data-repo="{{ .repo }}"
+          data-repo-id="{{ .repoId }}"
+          data-category="{{ .category }}"
+          data-category-id="{{ .categoryId }}"
+          data-term="{{ $term }}"
+          data-lang="{{ .lang | default "zh-CN" }}"
+        ></div>
+      </div>
+    {{- end -}}
+  </section>
+{{- end -}}
