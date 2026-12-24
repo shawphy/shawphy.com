@@ -15,6 +15,9 @@ date = [":filename", ":default", ":fileModTime"]
 [permalinks]
 posts = "/:year/:month/:slug"
 
+[outputFormats.RSS]
+baseName = "feed"
+
 [markup.highlight]
 guessSyntax = true
 noClasses = false

@@ -41,6 +41,8 @@ jobs:
           base="${PAGES_BASE_URL%/}/"
           base="${base/#http:\/\/shawphy.com\//https:\/\/shawphy.com\/}"
           hugo --baseURL "$base"
+          cp public/feed.xml public/feed
+          cp public/feed.xml public/index.xml
 
       - uses: actions/upload-pages-artifact@v5
         with:

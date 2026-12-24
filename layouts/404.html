@@ -8,6 +8,9 @@
     if (/\/\d{4}\/\d{2}\/[^/]+\.html\/$/.test(url.pathname)) {
       url.pathname = url.pathname.slice(0, -1);
       location.replace(url.href);
+    } else if (url.pathname === "/feed/") {
+      url.pathname = "/feed.xml";
+      location.replace(url.href);
     }
   </script>
 {{ end }}
